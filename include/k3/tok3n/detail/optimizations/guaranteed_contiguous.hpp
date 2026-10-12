@@ -30,6 +30,17 @@ namespace k3::tok3n::detail {
 template <parser P>
 inline constexpr bool is_guaranteed_contiguous_v = false;
 
+template <parser P>
+inline constexpr bool is_guaranteed_contiguous_v<const P> = is_guaranteed_contiguous_v<P>;
+template <parser P>
+inline constexpr bool is_guaranteed_contiguous_v<P&> = is_guaranteed_contiguous_v<P>;
+template <parser P>
+inline constexpr bool is_guaranteed_contiguous_v<const P&> = is_guaranteed_contiguous_v<P>;
+template <parser P>
+inline constexpr bool is_guaranteed_contiguous_v<P&&> = is_guaranteed_contiguous_v<P>;
+template <parser P>
+inline constexpr bool is_guaranteed_contiguous_v<const P&&> = is_guaranteed_contiguous_v<P>;
+
 template <static_array arr>
 inline constexpr bool is_guaranteed_contiguous_v<all_of_parser<arr>> = true;
 template <static_array arr>
