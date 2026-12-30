@@ -1,4 +1,4 @@
-// Copyright 2023-2024 Braden Ganetsky
+// Copyright 2023-2026 Braden Ganetsky
 // Distributed under the Boost Software License, Version 1.0.
 // https://www.boost.org/LICENSE_1_0.txt
 
@@ -16,7 +16,6 @@
 #include <k3/tok3n/detail/optimizations/join_choice.hpp>
 #include <k3/tok3n/detail/optimizations/join_complete.hpp>
 #include <k3/tok3n/detail/optimizations/join_custom.hpp>
-#include <k3/tok3n/detail/optimizations/join_delimit.hpp>
 #include <k3/tok3n/detail/optimizations/join_epsilon.hpp>
 #include <k3/tok3n/detail/optimizations/join_exactly.hpp>
 #include <k3/tok3n/detail/optimizations/join_maybe.hpp>

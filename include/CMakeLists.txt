@@ -1,4 +1,4 @@
-# Copyright 2025 Braden Ganetsky
+# Copyright 2025-2026 Braden Ganetsky
 # Distributed under the Boost Software License, Version 1.0.
 # https://www.boost.org/LICENSE_1_0.txt
 
@@ -61,7 +61,6 @@ target_sources(k3_tok3n INTERFACE FILE_SET headers TYPE HEADERS FILES
     k3/tok3n/detail/optimizations/join_choice.hpp
     k3/tok3n/detail/optimizations/join_complete.hpp
     k3/tok3n/detail/optimizations/join_custom.hpp
-    k3/tok3n/detail/optimizations/join_delimit.hpp
     k3/tok3n/detail/optimizations/join_epsilon.hpp
     k3/tok3n/detail/optimizations/join_exactly.hpp
     k3/tok3n/detail/optimizations/join_maybe.hpp
