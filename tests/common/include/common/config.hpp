@@ -6,9 +6,14 @@
 #define K3_TOK3N_TESTS_COMMON_CONFIG_HPP
 
 #if defined(_MSC_VER)
-#define DEP_TEMPLATE
+    #define DEP_TEMPLATE
+    #if _MSC_VER >= 1952
+    // MSVC 19.52 rejects the valid `template` keyword with C2187,
+    // but warns with C4864 when it's omitted
+    #pragma warning(disable: 4864)
+    #endif
 #else
-#define DEP_TEMPLATE template
+    #define DEP_TEMPLATE template
 #endif
 
 #if defined(__GNUC__) and (__GNUC__ <= 12)
