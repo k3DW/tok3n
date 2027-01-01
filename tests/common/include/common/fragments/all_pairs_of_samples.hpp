@@ -30,10 +30,16 @@ struct pairs_of_samples_tag
             (..., inner_fn(LHS{}, parser_list_t<RHS...>{}));
         }
 
+        template <class LHSList, class... RHSLists>
+        static constexpr void fn_one(LHSList, std::tuple<RHSLists...>)
+        {
+            (..., fn(LHSList{}, RHSLists{}));
+        }
+
         template <class... LHSLists, class... RHSLists>
         static constexpr void fn(std::tuple<LHSLists...>, std::tuple<RHSLists...>)
         {
-            (..., (..., fn(LHSLists{}, RHSLists{})));
+            (..., fn_one(LHSLists{}, std::tuple<RHSLists...>{}));
         }
 
     public:
