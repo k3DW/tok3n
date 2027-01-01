@@ -144,8 +144,9 @@ using namespace ::k3::tok3n::detail;
 
 template <class... Ts>
 requires true
-inline constexpr auto samples_list<Ts...> =
-    basic_samples;
+inline constexpr auto samples_lists<Ts...> = std::tuple{
+    basic_samples,
+};
 
 } // namespace k3::tok3n::tests
 

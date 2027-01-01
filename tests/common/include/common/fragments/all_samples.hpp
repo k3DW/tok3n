@@ -18,9 +18,11 @@ struct all_samples_tag
     {
         void operator()() const
         {
-            []<detail::parser... Ps>(parser_list_t<Ps...>) {
-                (..., F{}(Ps{}));
-            }(samples_list<F>);
+            []<class... Lists>(std::tuple<Lists...>) {
+                (..., []<detail::parser... Ps>(parser_list_t<Ps...>) {
+                    (..., F{}(Ps{}));
+                }(Lists{}));
+            }(samples_lists<F>);
         }
     };
     struct satisfy_tag

@@ -23,10 +23,17 @@ struct pairs_of_samples_tag
         {
             (..., F{}(LHS{}, RHS{}));
         }
+
         template <detail::parser... LHS, detail::parser... RHS>
         static constexpr void fn(parser_list_t<LHS...>, parser_list_t<RHS...>)
         {
             (..., inner_fn(LHS{}, parser_list_t<RHS...>{}));
+        }
+
+        template <class... LHSLists, class... RHSLists>
+        static constexpr void fn(std::tuple<LHSLists...>, std::tuple<RHSLists...>)
+        {
+            (..., (..., fn(LHSLists{}, RHSLists{})));
         }
 
     public:
@@ -34,7 +41,7 @@ struct pairs_of_samples_tag
         {
             if constexpr (std::is_void_v<LHSList> and std::is_void_v<RHSList>)
             {
-                fn(samples_list<F>, samples_list<F>);
+                fn(samples_lists<F>, samples_lists<F>);
             }
             else
             {
